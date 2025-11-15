@@ -1,5 +1,3 @@
-# 45-3 setup a simple application to use redux
+# 45-4 set actions and dispatch for redux cart
 
-## npm install redux --save -> is used to install redux core package in react project.
-
-## npm install react-redux --save -> is used to connect react application and react component with redux.
+## All the file related to redux will go on redux folder under src folder.
