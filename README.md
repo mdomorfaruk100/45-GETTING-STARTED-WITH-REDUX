@@ -1,3 +1,3 @@
-# 45-4 set actions and dispatch for redux cart
+# 45-5 create Cart Reducers
 
 ## All the file related to redux will go on redux folder under src folder.
