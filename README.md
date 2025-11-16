@@ -1,1 +1,1 @@
-# 45-9 use redux to read dynamic state
+# 45-10 bug fix with redux reducer and action dispatch

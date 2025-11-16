@@ -2,17 +2,16 @@ import { connect } from "react-redux";
 import { removeFromCart } from "../../redux/actions/cartActions";
 
 const Cart = props => {
-    const {cart, removeFromCart} = props;
-console.log(cart);
+    const { cart, removeFromCart } = props;
     return (
         <div>
             <h4>This is Cart</h4>
             <ul>
-                {
-                    cart.map(id => <li>{id} <button 
-                    onClick={()=> removeFromCart(id)} 
-                    style={{marginBottom: '5px'}}>X</button></li>)
-                }
+            {
+                cart.map(product => <li key={product.cartId}>{product.name}
+                <button style={{marginBottom: '5px'}} onClick={() => removeFromCart(product.cartId)}>X</button>
+                </li>)
+            }
             </ul>
         </div>
     );

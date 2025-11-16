@@ -15,14 +15,18 @@ const cartReducers = (state = initialState, action) => {
     switch (action.type) {
         case ADD_TO_CART:
             {
-                const newId = action.id;
-                const newCart = [...state.cart, newId];
+                const newItem = {
+                    cartId: state.cart.length + 1,
+                    productId: action.id, 
+                    name: action.name,
+                };
+                const newCart = [...state.cart, newItem];
                 return {...state, cart: newCart};
             }
         case REMOVE_FROM_CART:
             {
-                const id = action.id;
-                const remainingCart = state.cart.filter(item => item !== id);
+                const cartId = action.id;
+                const remainingCart = state.cart.filter(item => item.cartId !== cartId);
                 return {...state, cart: remainingCart}
             }
         default:

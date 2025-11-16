@@ -5,7 +5,7 @@ const Product = (props) => {
     return (
         <div style={{border: '1px solid tomato', marginBottom: '8px', paddingBottom: '5px'}}>
             <h5>{product.name}</h5>
-            <button onClick={()=>addToCart(product.id)}>Add to cart</button>
+            <button onClick={()=>addToCart(product.id, product.name)}>Add to cart</button>
         </div>
     );
 };
