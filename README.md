@@ -1,17 +1,25 @@
-# 45-6 create store use react redux provider
+# 45-7 connect component with redux state and actions
 
-## createStore() method of 'redux' is used to create store in redux. 1st param is reducer function. 2nd param is optional. This is initial state. createStore() method return a store object.
+## connect() method of redux is used to connect a component to redux for using redux store data. first param is a state and second param is object of eventHandler.
 
-### ==> import {createStore} from 'redux';
-### ==> export const store = createStore(cartReducer);
+## the arg callback function is state. we will return a state from this function. and this return will be an object. we will receive data as according the state object key.
 
-## For connection redux with our react application we will add main component as child of the Provider component. And Provider component has a store={} props. In this props we will pass our store.
+### ==> const mapStateToProps = state => {
+### ==>     return {
+### ==>         cart: state.cart,
+### ==>         products: state.products,
+### ==>     }
+### ==> }
 
-### ==> import { Provider } from 'react-redux'
-### ==> import { store } from './redux/store/store.js'
+## In event handler object we will add action event handler ad key value in The object. we will receive event handler as props.
 
-### ==> createRoot(document.getElementById('root')).render(
-### ==>   <Provider store={store }>
-### ==>     <App />
-### ==>   </Provider>
-### ==> )
+### ==> const mapDispatchToProps = {
+### ==>     addToCart: addToCart,
+### ==>     removeFromCart: removeFromCart,
+### ==> }
+
+### the connect() method will return a method on this returned method we will pass our component. And this method will return a connected component. We will export this connected component.
+
+### ==> const connectToStore = connect(mapStateProps, mapDispatchToProps);
+### ==> const connectedComponent = connectToStore(Shop);
+### ==> export default connectedComponent;
