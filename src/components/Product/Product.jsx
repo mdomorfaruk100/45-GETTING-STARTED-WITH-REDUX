@@ -1,11 +1,11 @@
 import React from 'react';
 
 const Product = (props) => {
-    const {name, id} = props.product;
+    const {addToCart, product} = props;
     return (
         <div style={{border: '1px solid tomato', marginBottom: '8px', paddingBottom: '5px'}}>
-            <h5>{name}</h5>
-            <button>Add to cart</button>
+            <h5>{product.name}</h5>
+            <button onClick={()=>addToCart(product.id)}>Add to cart</button>
         </div>
     );
 };

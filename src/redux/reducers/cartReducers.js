@@ -2,7 +2,13 @@ import { ADD_TO_CART, REMOVE_FROM_CART } from "../actions/cartActions";
 
 const initialState = {
     cart: [],
-    products: [],
+    products: [
+        { name: 'Lenovo Laptop', id: 1 },
+        { name: 'Asus Laptop', id: 2 },
+        { name: 'Dell Laptop', id: 3 },
+        { name: 'HP Laptop', id: 4 },
+        { name: 'Toshiba Laptop', id: 5 },
+    ],
 }
 
 const cartReducers = (state = initialState, action) => {
@@ -12,6 +18,7 @@ const cartReducers = (state = initialState, action) => {
                 const newId = action.id;
                 const newCart = [...state.cart, newId];
                 return {
+                    products: state.products,
                     cart: newCart,
                 };
             }
@@ -20,7 +27,8 @@ const cartReducers = (state = initialState, action) => {
                 const id = action.id;
                 const newCart = state.cart.filter(item => item.id !== id);
                 return {
-                    cart: [newCart]
+                    cart: [newCart],
+                    products: state.products,
                 }
             }
         default:

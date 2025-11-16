@@ -1,4 +1,4 @@
-# 45-7 connect component with redux state and actions
+# 45-8 use redux state and redux actions from a child component
 
 ## connect() method of redux is used to connect a component to redux for using redux store data. first param is a state and second param is object of eventHandler.
 
